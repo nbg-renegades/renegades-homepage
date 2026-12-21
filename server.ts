@@ -67,6 +67,28 @@ function legacyLangRedirect(request: Request): Response | null {
 }
 
 /**
+ * Pages that moved to a new path. Old URLs are indexed and linked, so they answer with a
+ * 301 to the new path in the same language, keeping any query string.
+ */
+const MOVED_PAGES: Readonly<Record<string, string>> = {
+  // The adult teams' page became /senioren when the youth team got /jugend (December 2026).
+  '/team': '/senioren',
+};
+
+function movedPageRedirect(request: Request): Response | null {
+  const url = new URL(request.url);
+  const isEnglishPath = url.pathname === '/en' || url.pathname.startsWith('/en/');
+  const path = isEnglishPath ? url.pathname.slice('/en'.length) : url.pathname;
+  const target = MOVED_PAGES[path.replace(/\/+$/, '')];
+  if (!target) {
+    return null;
+  }
+
+  url.pathname = isEnglishPath ? `/en${target}` : target;
+  return redirect(url.toString());
+}
+
+/**
  * Renders the /404 page for an unmatched URL and serves it with a real 404 status, in the
  * language of the URL that was asked for. Angular renders the page with a 200, so the
  * status is applied here — a pretty page behind a 200 is a soft 404 and gets indexed.
@@ -91,7 +113,7 @@ async function renderNotFound(request: Request, context: unknown): Promise<Respo
 }
 
 export async function netlifyAppEngineHandler(request: Request): Promise<Response> {
-  const redirectResponse = legacyLangRedirect(request);
+  const redirectResponse = legacyLangRedirect(request) ?? movedPageRedirect(request);
   if (redirectResponse) {
     return redirectResponse;
   }

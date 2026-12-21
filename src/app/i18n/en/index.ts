@@ -4,6 +4,7 @@ import { privacy } from './privacy';
 import { training } from './training';
 import { home } from './home';
 import { team } from './team';
+import { youth } from './youth';
 import { club } from './club';
 import { membership } from './membership';
 import { sponsoring } from './sponsoring';
@@ -23,6 +24,7 @@ export const en = {
   ...training,
   ...home,
   ...team,
+  ...youth,
   ...club,
   ...membership,
   ...sponsoring,

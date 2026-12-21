@@ -1,62 +1,74 @@
 <main class="main-content bg-secondary dark:bg-dark-secondary text-primary dark:text-white min-h-screen py-12">
-  <div class="container mx-auto px-4">
-    <h1 class="text-4xl font-bold mb-4 text-center tracking-tight text-primary dark:text-white">{{ 'team.title' | translate }}</h1>
-    <p class="mb-12 max-w-3xl mx-auto text-center text-primary/80 dark:text-white/80">{{ 'team.intro' | translate }}</p>
+  <div class="container mx-auto max-w-6xl px-4">
+    <header class="mb-12 text-center">
+      <h1 class="display-heading text-4xl font-bold tracking-tight text-primary dark:text-white">{{ 'team.title' | translate }}</h1>
+      <p class="mt-2 text-lg font-semibold text-accent dark:text-[var(--brand-amber)]">{{ 'team.subtitle' | translate }}</p>
+      <p class="mx-auto mt-6 max-w-3xl text-primary/80 dark:text-white/80">{{ 'team.intro' | translate }}</p>
+    </header>
 
-    @if (loading()) {
-      <div class="flex justify-center items-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent"></div>
-      </div>
-    } @else if (error()) {
-      <div class="text-center py-12">
-        <p class="text-red-600 dark:text-red-400">{{ error() }}</p>
-        <button 
-          (click)="ngOnInit()" 
-          class="mt-4 px-4 py-2 bg-accent text-white rounded hover:bg-accent-dark transition-colors"
-        >
-          Try Again
-        </button>
-      </div>
-    } @else {
-      <!-- Staff Section -->
-      <section class="mb-16">
-        <h2 class="text-3xl font-bold mb-8 tracking-tight text-primary dark:text-white">{{ 'team.staff.title' | translate }}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          @for (member of staff(); track member.name) {
-            <div class="bg-secondary-dark dark:bg-secondary-dark rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-              @if (getImageId(member.image_url)) {
-                <app-responsive-image [src]="'players/' + (getImageId(member.image_url) || '')" [alt]="member.name" sizes="(max-width: 768px) 100vw, 50vw" imageClass="w-full h-84 object-cover" [priority]="$index < 2" />
-              } @else {
-                <app-responsive-image src="player-404" [alt]="member.name" sizes="(max-width: 768px) 100vw, 50vw" imageClass="w-full h-84 object-cover" [priority]="$index < 2" />
-              }
-              <div class="p-6">
-                <h3 class="text-xl font-bold mb-2 text-primary">{{ member.name }}</h3>
-                <p class="text-primary/70">{{ 'team.role.' + member.role | translate }}</p>
-              </div>
-            </div>
-          }
+    <!-- One team photo instead of a portrait per player -->
+    <app-responsive-image
+      src="team-huddle"
+      [alt]="'team.photo_alt' | translate"
+      sizes="(max-width: 1152px) 100vw, 1152px"
+      imageClass="mb-12 h-64 w-full rounded-3xl object-cover md:h-96"
+      [priority]="true"
+    />
+
+    <!-- The two teams -->
+    <section class="mb-16 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+      @for (team of teams; track team.slug) {
+        <article class="athletic-card flex flex-col rounded-3xl p-7">
+          <h2 class="display-heading text-xl font-bold tracking-tight text-[var(--ink-0)]">{{ 'home.teams.' + team.key + '.title' | translate }}</h2>
+          <p class="mt-4 leading-relaxed text-[var(--ink-muted)]">{{ 'home.teams.' + team.key + '.description' | translate }}</p>
+          <a [routerLink]="'/ergebnisse/' + team.slug | localePath" class="btn-base btn-secondary-light btn-size-md mt-6 self-start">
+            {{ 'team.results_cta' | translate }}
+          </a>
+        </article>
+      }
+    </section>
+
+    <!-- Squad: names only, no portraits -->
+    <section class="mb-16">
+      <h2 class="display-heading mb-2 text-3xl font-bold tracking-tight text-primary dark:text-white">{{ 'team.players.title' | translate }}</h2>
+      <p class="mb-8 text-primary/70 dark:text-white/70">{{ 'team.players.note' | translate }}</p>
+
+      @if (loading()) {
+        <div class="flex justify-center py-12">
+          <div class="h-12 w-12 animate-spin rounded-full border-b-2 border-t-2 border-accent"></div>
         </div>
-      </section>
-
-      <!-- Players Section -->
-      <section>
-        <h2 class="text-3xl font-bold mb-8 tracking-tight text-primary dark:text-white">{{ 'team.players.title' | translate }}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      } @else if (error()) {
+        <div class="py-12 text-center">
+          <p class="text-red-600 dark:text-red-400">{{ 'team.players.error' | translate }}</p>
+          <button type="button" (click)="load()" class="mt-4 rounded bg-accent px-4 py-2 text-white transition-colors hover:bg-accent-dark">
+            {{ 'team.players.retry' | translate }}
+          </button>
+        </div>
+      } @else {
+        <ul class="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           @for (player of players(); track player.name) {
-            <div class="bg-secondary-dark dark:bg-secondary-dark rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-              @if (getImageId(player.image_url)) {
-                <app-responsive-image [src]="'players/' + (getImageId(player.image_url) || '')" [alt]="player.name" sizes="(max-width: 768px) 100vw, 25vw" imageClass="w-full h-72 object-cover" [priority]="$index < 4" />
-              } @else {
-                <app-responsive-image src="player-404" [alt]="player.name" sizes="(max-width: 768px) 100vw, 25vw" imageClass="w-full h-72 object-cover" [priority]="$index < 4" />
+            <li class="flex items-baseline gap-3 border-b border-[var(--brand-line)]/40 py-3">
+              <span class="w-10 shrink-0 text-right font-bold tabular-nums text-accent dark:text-[var(--brand-amber)]">
+                @if (player.number) { #{{ player.number }} }
+              </span>
+              <span class="font-semibold text-primary dark:text-white">{{ player.name }}</span>
+              @if (player.position) {
+                <span class="ml-auto whitespace-nowrap pl-2 text-sm text-primary/60 dark:text-white/60">{{ 'team.position.' + player.position | translate }}</span>
               }
-              <div class="p-4">
-                <h3 class="text-lg font-bold mb-1 text-primary">{{ player.name }}</h3>
-                <p class="text-primary/70">#{{ player.number }} @if(player.position) { - {{ 'team.position.' + player.position | translate }} }</p>
-              </div>
-            </div>
+            </li>
           }
-        </div>
-      </section>
-    }
+        </ul>
+      }
+    </section>
+
+    <!-- Join: adults to training, under-16s to the youth page -->
+    <section class="athletic-card rounded-3xl p-7 text-center md:p-10">
+      <h2 class="display-heading text-2xl font-bold tracking-tight text-[var(--ink-0)]">{{ 'team.join.title' | translate }}</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-[var(--ink-muted)]">{{ 'team.join.description' | translate }}</p>
+      <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a [routerLink]="'/training' | localePath" class="btn-base btn-primary btn-size-md">{{ 'team.join.training_cta' | translate }}</a>
+        <a [routerLink]="'/jugend' | localePath" class="btn-base btn-secondary-light btn-size-md">{{ 'team.join.youth_cta' | translate }}</a>
+      </div>
+    </section>
   </div>
 </main>

@@ -20,13 +20,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nuernberg-renegades.de/training" />
   </url>
   <url>
-    <loc>https://www.nuernberg-renegades.de/team</loc>
-    <lastmod>2026-08-08</lastmod>
+    <loc>https://www.nuernberg-renegades.de/senioren</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.nuernberg-renegades.de/team" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.nuernberg-renegades.de/en/team" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nuernberg-renegades.de/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.nuernberg-renegades.de/senioren" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nuernberg-renegades.de/en/senioren" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nuernberg-renegades.de/senioren" />
+  </url>
+  <url>
+    <loc>https://www.nuernberg-renegades.de/jugend</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.nuernberg-renegades.de/jugend" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nuernberg-renegades.de/en/jugend" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nuernberg-renegades.de/jugend" />
   </url>
   <url>
     <loc>https://www.nuernberg-renegades.de/club</loc>
@@ -191,13 +200,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nuernberg-renegades.de/training" />
   </url>
   <url>
-    <loc>https://www.nuernberg-renegades.de/en/team</loc>
-    <lastmod>2026-08-08</lastmod>
+    <loc>https://www.nuernberg-renegades.de/en/senioren</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.nuernberg-renegades.de/team" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.nuernberg-renegades.de/en/team" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nuernberg-renegades.de/team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.nuernberg-renegades.de/senioren" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nuernberg-renegades.de/en/senioren" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nuernberg-renegades.de/senioren" />
+  </url>
+  <url>
+    <loc>https://www.nuernberg-renegades.de/en/jugend</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.nuernberg-renegades.de/jugend" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nuernberg-renegades.de/en/jugend" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nuernberg-renegades.de/jugend" />
   </url>
   <url>
     <loc>https://www.nuernberg-renegades.de/en/club</loc>

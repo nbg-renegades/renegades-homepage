@@ -32,7 +32,8 @@
         }
       </button>
 
-      <!-- Desktop Navigation -->
+      <!-- Desktop Navigation. Shop and Kontakt live in the footer here: at 1024px the German
+           labels leave no room for them next to Senioren and Jugend. The mobile menu keeps both. -->
       <div class="hidden items-center space-x-4 lg:flex xl:space-x-7">
         <a 
           [routerLink]="'/' | localePath" 
@@ -40,11 +41,16 @@
           [routerLinkActiveOptions]="{exact: true}" 
           class="nav-link text-[0.85rem] text-[var(--ink-0)]/86 hover:text-[var(--ink-0)] xl:text-[0.92rem]"
         >{{ 'nav.home' | translate }}</a>
-        <a 
-          [routerLink]="'/team' | localePath" 
+        <a
+          [routerLink]="'/senioren' | localePath"
           routerLinkActive="nav-link--active"
           class="nav-link text-[0.85rem] text-[var(--ink-0)]/86 hover:text-[var(--ink-0)] xl:text-[0.92rem]"
-        >{{ 'nav.team' | translate }}</a>
+        >{{ 'nav.seniors' | translate }}</a>
+        <a
+          [routerLink]="'/jugend' | localePath"
+          routerLinkActive="nav-link--active"
+          class="nav-link text-[0.85rem] text-[var(--ink-0)]/86 hover:text-[var(--ink-0)] xl:text-[0.92rem]"
+        >{{ 'nav.youth' | translate }}</a>
         <a
           [routerLink]="'/ergebnisse' | localePath"
           routerLinkActive="nav-link--active"
@@ -65,16 +71,6 @@
           routerLinkActive="nav-link--active"
           class="nav-link text-[0.85rem] text-[var(--ink-0)]/86 hover:text-[var(--ink-0)] xl:text-[0.92rem]"
         >{{ 'nav.sponsoring' | translate }}</a>
-        <a
-          [routerLink]="'/shop' | localePath"
-          routerLinkActive="nav-link--active"
-          class="nav-link text-[0.85rem] text-[var(--ink-0)]/86 hover:text-[var(--ink-0)] xl:text-[0.92rem]"
-        >{{ 'nav.shop' | translate }}</a>
-        <a
-          [routerLink]="'/contact' | localePath"
-          routerLinkActive="nav-link--active"
-          class="nav-link text-[0.85rem] text-[var(--ink-0)]/86 hover:text-[var(--ink-0)] xl:text-[0.92rem]"
-        >{{ 'nav.contact' | translate }}</a>
         <app-language-switcher />
         <button 
           (click)="toggleTheme.emit()"
@@ -105,12 +101,18 @@
             (click)="closeMenu()"
             class="block rounded-md px-3 py-2 text-base font-semibold text-[var(--ink-0)]/86 transition-colors duration-300 hover:text-[var(--ink-0)]"
           >{{ 'nav.home' | translate }}</a>
-          <a 
-            [routerLink]="'/team' | localePath" 
+          <a
+            [routerLink]="'/senioren' | localePath"
             routerLinkActive="!text-[var(--ink-0)] bg-[var(--surface-2)]"
             (click)="closeMenu()"
             class="block rounded-md px-3 py-2 text-base font-semibold text-[var(--ink-0)]/86 transition-colors duration-300 hover:text-[var(--ink-0)]"
-          >{{ 'nav.team' | translate }}</a>
+          >{{ 'nav.seniors' | translate }}</a>
+          <a
+            [routerLink]="'/jugend' | localePath"
+            routerLinkActive="!text-[var(--ink-0)] bg-[var(--surface-2)]"
+            (click)="closeMenu()"
+            class="block rounded-md px-3 py-2 text-base font-semibold text-[var(--ink-0)]/86 transition-colors duration-300 hover:text-[var(--ink-0)]"
+          >{{ 'nav.youth' | translate }}</a>
           <a
             [routerLink]="'/ergebnisse' | localePath"
             routerLinkActive="!text-[var(--ink-0)] bg-[var(--surface-2)]"

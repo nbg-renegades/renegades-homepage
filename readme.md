@@ -26,7 +26,8 @@ The app uses full Angular SSR (no build-time prerendering) configured in `src/ap
 | Route | Mode |
 | --- | --- |
 | `/` | Server |
-| `/team` | Server |
+| `/senioren` (`/team` 301-redirects here, see `server.ts`) | Server |
+| `/jugend` | Server |
 | `/club` | Server |
 | `/training` | Server |
 | `/ergebnisse`, `/ergebnisse/:team`, `/ergebnisse/:team/:tab` | Server — the results are fetched during rendering, so they are in the HTML |
@@ -68,7 +69,7 @@ dist/demo/
 ```text
 Browser request
     │
-    ├── Any page route (/, /team, /club, /training, /ergebnisse, /faq, ...)
+    ├── Any page route (/, /senioren, /jugend, /club, /training, /ergebnisse, /faq, ...)
     │       └── Netlify Edge Function (server.mjs) → SSR HTML → browser hydrates
     │
     └── Static assets (*.js, *.css, images, llms.txt, robots.txt, sitemap.xml)
@@ -113,8 +114,9 @@ Browser request
 │   │   │   │                      #   results.config/.format
 │   │   │   ├── shop/              # Links out to the owayo and HARWY team shops
 │   │   │   ├── sponsoring/
-│   │   │   ├── team/
-│   │   │   └── training/          # Training info + tryout form
+│   │   │   ├── team/              # /senioren: the adult teams + names-only squad list
+│   │   │   ├── training/          # Training info + tryout form
+│   │   │   └── youth/             # /jugend: youth team + parent interest form
 │   │   ├── services/
 │   │   │   ├── contact.service.ts
 │   │   │   ├── cookie-consent.service.ts
@@ -128,7 +130,8 @@ Browser request
 │   │   │   ├── storage.service.ts    # localStorage + cookie wrapper (SSR-safe)
 │   │   │   ├── supabase.service.ts
 │   │   │   ├── team.service.ts       # Reads src/assets/data/team-members.json
-│   │   │   └── tryout.service.ts
+│   │   │   ├── tryout.service.ts
+│   │   │   └── youth.service.ts      # Youth interest form → send-youth-interest
 │   │   ├── i18n/                  # Translation dictionaries (DE/EN)
 │   │   ├── pipes/
 │   │   ├── app.component.ts
@@ -155,6 +158,7 @@ Browser request
 │       ├── send-contact-email/           # Contact form → Resend
 │       ├── send-membership-application/  # Membership form → Resend
 │       ├── send-tryout-email/            # Tryout request → Resend
+│       ├── send-youth-interest/          # Youth team interest (parents) → Resend
 │       └── sync-leaguesphere/            # Scheduled results sync (cron-only)
 ├── server.ts                      # SSR server entry
 ├── netlify.toml
@@ -254,6 +258,7 @@ supabase link --project-ref ekmdcqcjvodsnaqpsgun
 supabase functions deploy send-contact-email
 supabase functions deploy send-membership-application
 supabase functions deploy send-tryout-email
+supabase functions deploy send-youth-interest
 supabase functions deploy sync-leaguesphere
 
 # Set Edge Function secrets. These are project-wide, not per-function, so a name
@@ -292,7 +297,7 @@ select vault.create_secret('<the same random string as above>',
 Until all three exist the job logs a warning each minute and does nothing, which is the intended
 unconfigured state rather than an error.
 
-`HOMEPAGE_ALLOWED_ORIGINS` is the CORS allow list for this site's three functions
+`HOMEPAGE_ALLOWED_ORIGINS` is the CORS allow list for this site's four form functions
 (`supabase/functions/_shared/cors.ts`). Unset, it falls back to the production origins
 above plus `localhost`, which is the correct value anyway — set it only to change that
 list. It is **not** called `ALLOWED_ORIGINS`, because the performance app already owns a
@@ -311,7 +316,7 @@ two applications:
 | | This site ([`nbg-renegades/renegades-homepage`](https://github.com/nbg-renegades/renegades-homepage)) | Performance app ([`nbg-renegades/renegades-performance`](https://github.com/nbg-renegades/renegades-performance)) |
 |---|---|---|
 | Tables | `heartbeat`, `results_*` (seven) | `profiles`, `user_roles`, `player_positions`, `performance_entries` |
-| Edge functions | the three `send-*` above, plus `sync-leaguesphere` | `create-user`, `delete-user`, `get-dashboard-stats`, `get-performance-averages`, `get-performance-benchmarks`, `get-player-neighborhood`, `reset-user-password` |
+| Edge functions | the four `send-*` above, plus `sync-leaguesphere` | `create-user`, `delete-user`, `get-dashboard-stats`, `get-performance-averages`, `get-performance-benchmarks`, `get-player-neighborhood`, `reset-user-password` |
 | Secrets | `RESEND_API_KEY`, `NOTIFICATION_EMAILS`, `RECAPTCHA_SECRET_KEY`, `HOMEPAGE_ALLOWED_ORIGINS`, `RESULTS_SYNC_CRON_SECRET`, `RESULTS_ALERT_EMAILS` | `ALLOWED_ORIGINS` |
 | Auth users | none; the forms are anonymous | club members, with real personal data |
 
@@ -531,7 +536,7 @@ a change. What talks to someone else, and when:
 
 | What | When it loads | Gate |
 | --- | --- | --- |
-| Google reCAPTCHA | Only on the three pages with a form, and only once the visitor focuses the form (`(focusin)` → `RecaptchaService.preload()`) | Art. 6(1)(f), no consent prompt |
+| Google reCAPTCHA | Only on the four pages with a form, and only once the visitor focuses the form (`(focusin)` → `RecaptchaService.preload()`) | Art. 6(1)(f), no consent prompt |
 | Google Maps | Only on `/training` | Consent category `maps` |
 | Resend | Only on form submit, and only server-side | — |
 | Supabase (our own Postgres, Frankfurt) | On form submit, **and on every `/ergebnisse` view** to read the results | Art. 6(1)(f) |

@@ -1,6 +1,7 @@
 export const footer = {
   'footer.faq': 'FAQ',
   'footer.shop': 'Team Shop',
+  'footer.contact': 'Contact',
   'footer.impressum': 'Legal Notice',
   'footer.privacy': 'Privacy Policy',
   'footer.rights': 'All rights reserved.',

@@ -4,7 +4,7 @@ const LINK = 'class="text-accent dark:text-[var(--brand-amber)] underline hover:
 
 export const privacyContent: PrivacyContent = {
   title: 'Privacy Policy',
-  updated: 'Last updated: 28 October 2026',
+  updated: 'Last updated: 21 December 2026',
   tocHeading: 'Contents',
   cookieSettingsIntro:
     'You can change or withdraw your consent here at any time. Changes take effect immediately and apply to future page views.',
@@ -60,7 +60,7 @@ export const privacyContent: PrivacyContent = {
             'when you open the website (server log data, in particular your IP address),',
             'when you open the results pages, because your browser fetches the match data from ' +
               'our database at Supabase in Frankfurt am Main,',
-            'when you submit one of our forms (contact, trial training, membership application),',
+            'when you submit one of our forms (contact, trial training, youth team, membership application),',
             'when you consent to the Google Maps embeds on the training page.'
           ]
         },
@@ -70,7 +70,8 @@ export const privacyContent: PrivacyContent = {
           items: [
             'Visitors to this website',
             'People who contact us through a form',
-            'People who apply for membership'
+            'People who apply for membership',
+            'Children and teenagers for whom a parent registers interest in the youth team'
           ]
         }
       ]
@@ -89,7 +90,7 @@ export const privacyContent: PrivacyContent = {
           type: 'ul',
           items: [
             '<strong>Art. 6(1)(a) GDPR — consent:</strong> for Google Maps and for storing your language and theme preferences. § 25(1) TDDDG additionally applies to storing and reading information on your device.',
-            '<strong>Art. 6(1)(b) GDPR — contract and pre-contractual steps:</strong> for handling membership applications and trial training enquiries.',
+            '<strong>Art. 6(1)(b) GDPR — contract and pre-contractual steps:</strong> for handling membership applications, trial training enquiries and interest in the youth team.',
             '<strong>Art. 6(1)(f) GDPR — legitimate interests:</strong> for the technically secure operation of the website, defence against spam and automated attacks, and answering general enquiries.',
             '<strong>§ 25(2) no. 2 TDDDG:</strong> for strictly necessary storage, such as saving your cookie decision.'
           ]
@@ -260,6 +261,17 @@ export const privacyContent: PrivacyContent = {
             'previous experience and your message. The legal basis is Art. 6(1)(b) GDPR ' +
             '(pre-contractual steps).'
         },
+        { type: 'h3', text: 'Interest in the youth team' },
+        {
+          type: 'p',
+          text:
+            'With this form, parents register their child\'s interest in the youth team, with no ' +
+            'commitment. We process the parent\'s name and email address, only the child\'s first ' +
+            'name and birth year, and — if provided — a phone number, the child\'s previous sports ' +
+            'and your message. We deliberately ask for nothing more. We use the details only to tell ' +
+            'you the training time and place and to answer your questions. The legal basis is ' +
+            'Art. 6(1)(b) GDPR (pre-contractual steps at your request).'
+        },
         { type: 'h3', text: 'Membership application' },
         {
           type: 'p',
@@ -296,7 +308,9 @@ export const privacyContent: PrivacyContent = {
           type: 'p',
           text:
             'We delete contact and trial training enquiries once they have been dealt with and no ' +
-            'follow-up questions are expected. Membership application data is kept for the duration ' +
+            'follow-up questions are expected. We delete youth team interest registrations once the ' +
+            'child has become a member or is no longer interested, at the latest six months after ' +
+            'the youth team starts. Membership application data is kept for the duration ' +
             'of the membership. Statutory retention periods remain unaffected — in particular the ' +
             'six and ten year periods under § 257 HGB and § 147 AO; for that period processing is ' +
             'restricted rather than the data deleted.'

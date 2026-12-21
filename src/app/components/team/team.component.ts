@@ -1,46 +1,55 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { TranslatePipe } from '../../pipes/translate.pipe';
+import { LocalePathPipe } from '../../pipes/locale-path.pipe';
 import { TeamService } from '../../services/team.service';
 import { MetaService } from '../../services/meta.service';
 import { ResponsiveImageComponent } from '../responsive-image/responsive-image.component';
 
+/**
+ * The adult teams' page (/senioren, formerly /team). It shows the teams and a names-only
+ * squad list: the site is moving away from portraits of individual people as the club grows.
+ */
 @Component({
   selector: 'app-team',
   standalone: true,
-  imports: [TranslatePipe, ResponsiveImageComponent],
+  imports: [TranslatePipe, LocalePathPipe, RouterLink, ResponsiveImageComponent],
   templateUrl: './team.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TeamComponent implements OnInit {
   #teamService = inject(TeamService);
   #meta = inject(MetaService);
-  staff = this.#teamService.staff;
   players = this.#teamService.players;
-  error = signal<string | null>(null);
+  error = signal(false);
   loading = signal(true);
 
-  // Extract image ID from asset path (e.g., "/assets/images/players/11.jpg" -> "11")
-  getImageId(url: string | null | undefined): string | null {
-    if (!url) return null;
-    const match = url.match(/players\/(\d+)/);
-    return match ? match[1] : null;
-  }
+  /** `key` picks the team's text from the home page's teams section, `slug` its results page. */
+  readonly teams = [
+    { key: 'first', slug: '1-mannschaft' },
+    { key: 'second', slug: '2-mannschaft' },
+  ];
 
-  async ngOnInit() {
-    // Update team page metadata
+  ngOnInit() {
     this.#meta.updateMeta({
       titleKey: 'meta.team.title',
       descriptionKey: 'meta.team.description',
-      path: '/team',
+      path: '/senioren',
       image: 'https://www.nuernberg-renegades.de/assets/images/team-huddle.jpg',
       imageAlt: 'Nürnberg Renegades team huddle'
     });
+    void this.load();
+  }
+
+  async load() {
+    this.loading.set(true);
+    this.error.set(false);
     try {
       await this.#teamService.loadTeamMembers();
     } catch (err) {
       console.error('Error loading team members:', err);
-      this.error.set('Error loading team members. Please try again later.');
+      this.error.set(true);
     } finally {
       this.loading.set(false);
     }

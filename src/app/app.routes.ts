@@ -12,8 +12,19 @@ const pages: Routes = [
     loadComponent: () => import('./components/home/home.component').then(m => m.HomeComponent)
   },
   {
-    path: 'team',
+    path: 'senioren',
     loadComponent: () => import('./components/team/team.component').then(m => m.TeamComponent)
+  },
+  {
+    // The page moved from /team to /senioren when the youth team got its own page. The
+    // server answers the old URL with a 301 (server.ts); this covers in-app navigation.
+    path: 'team',
+    redirectTo: 'senioren',
+    pathMatch: 'full'
+  },
+  {
+    path: 'jugend',
+    loadComponent: () => import('./components/youth/youth.component').then(m => m.YouthComponent)
   },
   {
     path: 'club',

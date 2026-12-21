@@ -4,7 +4,8 @@ import { appConfig } from './app.config';
 
 const pagePaths = [
   '',
-  'team',
+  'senioren',
+  'jugend',
   'sponsoring',
   'shop',
   'impressum',

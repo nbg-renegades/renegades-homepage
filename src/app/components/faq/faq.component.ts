@@ -29,6 +29,7 @@ export class FaqComponent implements OnDestroy {
     { questionKey: 'faq.q2.question', answerKey: 'faq.q2.answer' },
     { questionKey: 'faq.q3.question', answerKey: 'faq.q3.answer' },
     { questionKey: 'faq.q4.question', answerKey: 'faq.q4.answer' },
+    { questionKey: 'faq.q9.question', answerKey: 'faq.q9.answer' },
     { questionKey: 'faq.q5.question', answerKey: 'faq.q5.answer' },
     { questionKey: 'faq.q6.question', answerKey: 'faq.q6.answer' },
     { questionKey: 'faq.q7.question', answerKey: 'faq.q7.answer' },

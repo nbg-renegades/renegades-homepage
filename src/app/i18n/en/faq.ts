@@ -17,6 +17,8 @@ export const faq = {
   'faq.q7.answer': 'Our 1st team competes in the DFFL1 — the Bundesliga and top division in Germany. Our 2nd team plays in the Bayernliga.',
   'faq.q8.question': 'How can I support the club as a sponsor?',
   'faq.q8.answer': 'We welcome businesses who want to support us. You can find all sponsoring details on our sponsoring page.',
+  'faq.q9.question': 'Do you have training for children and teenagers?',
+  'faq.q9.answer': 'Yes. Our youth team for children and teenagers under 16 starts in January 2027. Training time and place are on our youth page (menu item "Youth"), where parents can also register their interest with no commitment.',
   'faq.cta.contact': 'More questions? Contact us',
   'faq.cta.club': 'Become a member'
 };

@@ -1,0 +1,92 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" (focusin)="recaptchaService.preload()" novalidate class="bg-secondary-dark dark:bg-dark-surface rounded-xl border border-gray-100 dark:border-white/8 p-8">
+  <fieldset class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <legend class="mb-4 text-lg font-bold text-primary dark:text-white md:col-span-2">{{ 'youth.form.parent_legend' | translate }}</legend>
+    <div>
+      <label for="youth-parent-name" class="block mb-2 font-medium text-primary dark:text-white">{{ 'youth.form.parent_name' | translate }} *</label>
+      <input id="youth-parent-name" type="text" formControlName="parentName" autocomplete="name"
+        class="w-full p-3 rounded-lg bg-secondary dark:bg-dark-secondary text-primary dark:text-white border border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-shadow">
+    </div>
+    <div>
+      <label for="youth-email" class="block mb-2 font-medium text-primary dark:text-white">{{ 'youth.form.email' | translate }} *</label>
+      <input id="youth-email" type="email" formControlName="email" autocomplete="email"
+        [attr.aria-invalid]="showError('email')"
+        class="w-full p-3 rounded-lg bg-secondary dark:bg-dark-secondary text-primary dark:text-white border border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-shadow">
+      @if (showError('email')) {
+        <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ 'youth.form.email_invalid' | translate }}</p>
+      }
+    </div>
+    <div class="md:col-span-2 md:w-1/2 md:pr-3">
+      <label for="youth-phone" class="block mb-2 font-medium text-primary dark:text-white">{{ 'youth.form.phone' | translate }}</label>
+      <input id="youth-phone" type="tel" formControlName="phone" autocomplete="tel"
+        class="w-full p-3 rounded-lg bg-secondary dark:bg-dark-secondary text-primary dark:text-white border border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-shadow">
+    </div>
+  </fieldset>
+
+  <fieldset class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+    <legend class="mb-4 text-lg font-bold text-primary dark:text-white md:col-span-2">{{ 'youth.form.child_legend' | translate }}</legend>
+    <div>
+      <label for="youth-child-name" class="block mb-2 font-medium text-primary dark:text-white">{{ 'youth.form.child_first_name' | translate }} *</label>
+      <input id="youth-child-name" type="text" formControlName="childFirstName" autocomplete="off"
+        class="w-full p-3 rounded-lg bg-secondary dark:bg-dark-secondary text-primary dark:text-white border border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-shadow">
+    </div>
+    <div>
+      <label for="youth-birth-year" class="block mb-2 font-medium text-primary dark:text-white">{{ 'youth.form.child_birth_year' | translate }} *</label>
+      <input id="youth-birth-year" type="number" inputmode="numeric" formControlName="childBirthYear"
+        [min]="minBirthYear" [max]="maxBirthYear" [placeholder]="'youth.form.child_birth_year_placeholder' | translate"
+        [attr.aria-invalid]="showError('childBirthYear')"
+        class="w-full p-3 rounded-lg bg-secondary dark:bg-dark-secondary text-primary dark:text-white border border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-shadow">
+      @if (showError('childBirthYear')) {
+        <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ 'youth.form.child_birth_year_invalid' | translate:{ min: minBirthYear.toString(), max: maxBirthYear.toString() } }}</p>
+      }
+    </div>
+    <div class="md:col-span-2">
+      <label for="youth-experience" class="block mb-2 font-medium text-primary dark:text-white">{{ 'youth.form.experience' | translate }}</label>
+      <input id="youth-experience" type="text" formControlName="experience"
+        class="w-full p-3 rounded-lg bg-secondary dark:bg-dark-secondary text-primary dark:text-white border border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-shadow">
+    </div>
+    <div class="md:col-span-2">
+      <label for="youth-message" class="block mb-2 font-medium text-primary dark:text-white">{{ 'youth.form.message' | translate }}</label>
+      <textarea id="youth-message" formControlName="message" rows="4"
+        class="w-full p-3 rounded-lg bg-secondary dark:bg-dark-secondary text-primary dark:text-white border border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-shadow"></textarea>
+    </div>
+  </fieldset>
+
+  <div class="mt-6 flex items-start gap-3">
+    <input id="youth-privacy" type="checkbox" formControlName="privacyAccepted"
+      class="mt-1 h-5 w-5 shrink-0 rounded border-gray-300 text-accent focus:ring-accent">
+    <label for="youth-privacy" class="text-sm text-primary/80 dark:text-white/80">
+      {{ 'youth.form.privacy_before' | translate }}<a [routerLink]="'/datenschutz' | localePath" class="font-semibold underline hover:text-accent dark:hover:text-[var(--brand-amber)]">{{ 'youth.form.privacy_link' | translate }}</a>{{ 'youth.form.privacy_after' | translate }} *
+    </label>
+  </div>
+
+  @if (showInvalid() && form.invalid) {
+    <div role="alert" class="p-4 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-100 rounded-lg mt-6">
+      {{ 'youth.form.invalid' | translate }}
+    </div>
+  }
+
+  @if (submitSuccess()) {
+    <div role="status" class="p-4 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-100 rounded-lg mt-6">
+      {{ 'youth.form.success' | translate }}
+    </div>
+  }
+
+  @if (submitError()) {
+    <div role="alert" class="p-4 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-100 rounded-lg mt-6">
+      {{ 'youth.form.error' | translate }}
+    </div>
+  }
+
+  <button
+    type="submit"
+    [disabled]="isSubmitting()"
+    class="mt-6 w-full bg-accent text-white py-3 rounded-full font-semibold tracking-wide shadow-md hover:bg-accent-dark hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-md"
+  >
+    @if (isSubmitting()) {
+      {{ 'youth.form.submitting' | translate }}
+    } @else {
+      {{ 'youth.form.submit' | translate }}
+    }
+  </button>
+  <p class="mt-3 text-center text-xs text-[var(--ink-muted)]">{{ 'youth.form.required_note' | translate }}</p>
+</form>

@@ -1,6 +1,7 @@
 export const nav = {
   'nav.home': 'Start',
-  'nav.team': 'Team',
+  'nav.seniors': 'Senioren',
+  'nav.youth': 'Jugend',
   'nav.club': 'Verein',
   'nav.training': 'Training',
   'nav.sponsoring': 'Sponsoring',

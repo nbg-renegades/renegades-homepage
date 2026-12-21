@@ -23,7 +23,8 @@ export class NotFoundComponent implements OnInit {
 
   readonly quickLinks = [
     { path: '/training', label: 'nav.training' },
-    { path: '/team', label: 'nav.team' },
+    { path: '/senioren', label: 'nav.seniors' },
+    { path: '/jugend', label: 'nav.youth' },
     { path: '/ergebnisse', label: 'nav.results' },
     { path: '/club', label: 'nav.club' },
     { path: '/faq', label: 'footer.faq' },

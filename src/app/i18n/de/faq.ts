@@ -17,6 +17,8 @@ export const faq = {
   'faq.q7.answer': 'Unsere 1. Mannschaft spielt in der DFFL1 – der Bundesliga und höchsten deutschen Spielklasse. Unsere 2. Mannschaft tritt in der Bayernliga an.',
   'faq.q8.question': 'Wie kann ich den Verein als Sponsor unterstützen?',
   'faq.q8.answer': 'Wir freuen uns über Unternehmen, die uns unterstützen möchten. Alle Infos zu Sponsoring-Möglichkeiten findest du auf unserer Sponsoring-Seite.',
+  'faq.q9.question': 'Gibt es ein Training für Kinder und Jugendliche?',
+  'faq.q9.answer': 'Ja. Im Januar 2027 startet unser Jugendteam für Kinder und Jugendliche unter 16. Trainingszeit und Ort stehen auf unserer Jugendseite (Menüpunkt „Jugend“). Dort können Eltern ihr Kind auch unverbindlich eintragen.',
   'faq.cta.contact': 'Weitere Fragen? Kontaktiere uns',
   'faq.cta.club': 'Zur Mitgliedschaft'
 };

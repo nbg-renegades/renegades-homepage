@@ -17,6 +17,9 @@ verify_jwt = true
 [functions.send-membership-application]
 verify_jwt = true
 
+[functions.send-youth-interest]
+verify_jwt = true
+
 # The results sync is not a form: nothing in the browser may trigger it. verify_jwt keeps the
 # gateway from passing anonymous calls through, but the anon key is public and ships in this
 # site's bundle, so it is not the real gate — the function additionally requires the
