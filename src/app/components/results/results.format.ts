@@ -130,17 +130,23 @@ export function formatDiff(diff: number): string {
   return diff > 0 ? `+${diff}` : String(diff);
 }
 
+/** I to X, upper case only, so a real word such as "Vi" is never mistaken for one. */
+const ROMAN_TEAM_NUMBER = /^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)$/;
+
 /**
  * Initials for a club with no logo, e.g. "Wolfpack Oberammergau" → "WO".
  *
  * Eight of the clubs our teams meet have no logo, so this is a normal state rather than an edge
  * case, and it has to look deliberate.
+ *
+ * Team numbers are dropped, whether written "2" or "III": otherwise "Augsburg Lions III" comes
+ * out as "AI", which reads as a label rather than a club.
  */
 export function teamInitials(name: string): string {
   const words = name
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .split(/\s+/)
-    .filter((word) => word.length > 0 && !/^\d+$/.test(word));
+    .filter((word) => word.length > 0 && !/^\d+$/.test(word) && !ROMAN_TEAM_NUMBER.test(word));
   if (words.length === 0) return '?';
   if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
   return (words[0][0] + words[words.length - 1][0]).toUpperCase();
