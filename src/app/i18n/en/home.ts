@@ -47,5 +47,8 @@ export const home = {
   'home.news.season.cta': 'See Results & Standings',
   'home.news.event.title': 'Off-Season: Practice, Fun & New Things',
   'home.news.event.description': 'During the off-season, we\'re keeping things fun — trying new positions, running new drills, and building team chemistry ahead of next season. Practices currently take place Tuesdays (7–9 PM) and Thursdays (7–9 PM) at Siedlerstr. 111 in Nürnberg.',
-  'home.news.event.cta': 'See Training Times & Locations'
+  'home.news.event.cta': 'See Training Times & Locations',
+  'home.news.youth.title': 'New: youth U13 and U16',
+  'home.news.youth.description': 'From {{ date }}, our youth trains in two age groups. Training: {{ schedule }}, {{ place }}. Register for a free trial training on the youth page.',
+  'home.news.youth.cta': 'Youth team',
 };

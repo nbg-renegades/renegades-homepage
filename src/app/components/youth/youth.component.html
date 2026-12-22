@@ -2,25 +2,88 @@
   <div class="container mx-auto max-w-5xl px-4">
     <header class="mb-12 text-center">
       <span class="mb-4 inline-block rounded-full bg-accent px-4 py-1.5 text-sm font-semibold tracking-wide text-white">
-        {{ 'youth.badge' | translate }}
+        @if (firstTrainingAhead && firstDate(); as date) {
+          {{ 'youth.badge_date' | translate:{ date: date } }}
+        } @else {
+          {{ 'youth.badge' | translate }}
+        }
       </span>
       <h1 class="display-heading text-4xl font-bold tracking-tight text-primary dark:text-white">{{ 'youth.title' | translate }}</h1>
       <p class="mt-2 text-lg font-semibold text-accent dark:text-[var(--brand-amber)]">{{ 'youth.subtitle' | translate }}</p>
       <p class="mx-auto mt-6 max-w-3xl text-primary/80 dark:text-white/80">{{ 'youth.intro' | translate }}</p>
     </header>
 
-    <!-- Key facts. Training time and place say "folgt" until they are settled. -->
+    <!-- Key facts. Start and training come from youth.config.ts; until set they say "folgt". -->
     <section class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       @for (fact of facts; track fact) {
         <div class="athletic-card rounded-2xl p-5">
           <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">{{ 'youth.facts.' + fact + '.label' | translate }}</p>
-          <p class="mt-2 font-bold text-[var(--ink-0)]">{{ 'youth.facts.' + fact + '.value' | translate }}</p>
+          @if (factValues()[fact]; as config) {
+            <p class="mt-2 font-bold text-[var(--ink-0)]">{{ config.value }}</p>
+            @if (config.detail) {
+              <p class="mt-1 text-sm text-[var(--ink-muted)]">{{ config.detail }}</p>
+            }
+          } @else {
+            <p class="mt-2 font-bold text-[var(--ink-0)]">{{ 'youth.facts.' + fact + '.value' | translate }}</p>
+          }
         </div>
       }
     </section>
     <p class="mb-16 text-center text-sm text-[var(--ink-muted)]">
       {{ 'youth.membership_before' | translate }}<a [routerLink]="'/club' | localePath" class="font-semibold underline hover:text-accent dark:hover:text-[var(--brand-amber)]">{{ 'youth.membership_link' | translate }}</a>{{ 'youth.membership_after' | translate }}
     </p>
+
+    <!-- Training: the first date and each season's times and place, from youth.config.ts -->
+    @if (seasons().length) {
+      <section class="mb-16 rounded-3xl border-2 border-accent bg-accent/10 p-7 dark:bg-accent/15 md:p-10">
+        <h2 class="display-heading text-3xl font-bold tracking-tight text-primary dark:text-white">{{ 'youth.training.title' | translate }}</h2>
+        @if (firstTrainingAhead && firstDate()) {
+          <p class="mt-3 text-lg font-semibold text-[var(--ink-0)]">{{ 'youth.training.first' | translate:{ date: firstDate()! } }}</p>
+        }
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          @for (season of seasons(); track season.titleKey) {
+            <div class="athletic-card rounded-2xl p-6">
+              <h3 class="text-xl font-bold text-[var(--ink-0)]">{{ season.titleKey | translate }}</h3>
+              @if (season.note) {
+                <p class="mt-1 text-sm text-[var(--ink-muted)]">{{ season.note }}</p>
+              }
+              <p class="mt-4 font-semibold text-[var(--ink-0)]">{{ season.days }}</p>
+              <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+                @for (time of season.groups; track time.group) {
+                  <dt class="font-semibold text-accent dark:text-[var(--brand-amber)]">{{ time.group }}</dt>
+                  <dd class="text-[var(--ink-0)]">{{ time.time }}</dd>
+                }
+              </dl>
+              <p class="mt-4 text-[var(--ink-muted)]">{{ season.place }}</p>
+              <a [href]="season.mapsUrl" target="_blank" rel="noopener" class="mt-1 inline-block text-sm font-semibold underline hover:text-accent dark:hover:text-[var(--brand-amber)]">{{ 'youth.training.maps' | translate }}</a>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Good to know: each line appears once the club has confirmed it -->
+    @if (infoItems().length) {
+      <section class="mb-16">
+        <h2 class="display-heading mb-6 text-3xl font-bold tracking-tight text-primary dark:text-white">{{ 'youth.info.title' | translate }}</h2>
+        <ul class="space-y-3">
+          @for (item of infoItems(); track $index) {
+            <li class="flex gap-3 text-primary/80 dark:text-white/80">
+              <span aria-hidden="true" class="font-bold text-accent dark:text-[var(--brand-amber)]">✓</span>
+              <span>
+                @if (item.href) {
+                  <a [href]="item.href" target="_blank" rel="noopener" class="font-semibold underline hover:text-accent dark:hover:text-[var(--brand-amber)]">{{ item.key! | translate }}</a>
+                } @else if (item.key) {
+                  {{ item.key | translate:(item.params ?? {}) }}
+                } @else {
+                  {{ item.text }}
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      </section>
+    }
 
     <!-- What happens next -->
     <section class="mb-16">
@@ -29,7 +92,7 @@
         @for (step of steps; track step; let i = $index) {
           <li class="athletic-card rounded-3xl p-6">
             <span class="display-heading text-3xl font-bold text-accent dark:text-[var(--brand-amber)]">{{ i + 1 }}</span>
-            <p class="mt-3 leading-relaxed text-[var(--ink-0)]">{{ 'youth.steps.' + step | translate }}</p>
+            <p class="mt-3 leading-relaxed text-[var(--ink-0)]">{{ 'youth.steps.' + step + (announced && step === 'contact' ? '_announced' : '') | translate }}</p>
           </li>
         }
       </ol>
@@ -39,7 +102,7 @@
     <section id="interesse" class="scroll-mt-24">
       <h2 class="display-heading mb-2 text-3xl font-bold tracking-tight text-primary dark:text-white">{{ 'youth.form.title' | translate }}</h2>
       <p class="mb-8 max-w-3xl text-primary/80 dark:text-white/80">{{ 'youth.form.intro' | translate }}</p>
-      <app-youth-interest-form />
+      <app-youth-interest-form [announced]="announced" />
     </section>
   </div>
 </main>

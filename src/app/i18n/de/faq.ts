@@ -18,7 +18,7 @@ export const faq = {
   'faq.q8.question': 'Wie kann ich den Verein als Sponsor unterstützen?',
   'faq.q8.answer': 'Wir freuen uns über Unternehmen, die uns unterstützen möchten. Alle Infos zu Sponsoring-Möglichkeiten findest du auf unserer Sponsoring-Seite.',
   'faq.q9.question': 'Gibt es ein Training für Kinder und Jugendliche?',
-  'faq.q9.answer': 'Ja. Im Januar 2027 startet unser Jugendteam für Kinder und Jugendliche unter 16. Trainingszeit und Ort stehen auf unserer Jugendseite (Menüpunkt „Jugend“). Dort können Eltern ihr Kind auch unverbindlich eintragen.',
+  'faq.q9.answer': 'Ja. Ab dem 15. Januar 2027 trainieren unsere U13 und U16 jeden Freitag. Zeiten und Orte stehen auf unserer Jugendseite (Menüpunkt „Jugend“). Dort melden Eltern ihr Kind auch zum Probetraining an; drei Probetrainings sind kostenlos.',
   'faq.cta.contact': 'Weitere Fragen? Kontaktiere uns',
   'faq.cta.club': 'Zur Mitgliedschaft'
 };

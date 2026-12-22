@@ -18,7 +18,7 @@ export const faq = {
   'faq.q8.question': 'How can I support the club as a sponsor?',
   'faq.q8.answer': 'We welcome businesses who want to support us. You can find all sponsoring details on our sponsoring page.',
   'faq.q9.question': 'Do you have training for children and teenagers?',
-  'faq.q9.answer': 'Yes. Our youth team for children and teenagers under 16 starts in January 2027. Training time and place are on our youth page (menu item "Youth"), where parents can also register their interest with no commitment.',
+  'faq.q9.answer': 'Yes. From 15 January 2027, our U13 and U16 teams train every Friday. Times and places are on our youth page (menu item "Youth"), where parents also register their child for a trial training; three trial trainings are free.',
   'faq.cta.contact': 'More questions? Contact us',
   'faq.cta.club': 'Become a member'
 };

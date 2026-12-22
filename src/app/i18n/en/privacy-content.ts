@@ -4,7 +4,7 @@ const LINK = 'class="text-accent dark:text-[var(--brand-amber)] underline hover:
 
 export const privacyContent: PrivacyContent = {
   title: 'Privacy Policy',
-  updated: 'Last updated: 21 December 2026',
+  updated: 'Last updated: 22 December 2026',
   tocHeading: 'Contents',
   cookieSettingsIntro:
     'You can change or withdraw your consent here at any time. Changes take effect immediately and apply to future page views.',
@@ -71,7 +71,7 @@ export const privacyContent: PrivacyContent = {
             'Visitors to this website',
             'People who contact us through a form',
             'People who apply for membership',
-            'Children and teenagers for whom a parent registers interest in the youth team'
+            'Children and teenagers whom a parent registers for youth trial training'
           ]
         }
       ]
@@ -90,7 +90,7 @@ export const privacyContent: PrivacyContent = {
           type: 'ul',
           items: [
             '<strong>Art. 6(1)(a) GDPR — consent:</strong> for Google Maps and for storing your language and theme preferences. § 25(1) TDDDG additionally applies to storing and reading information on your device.',
-            '<strong>Art. 6(1)(b) GDPR — contract and pre-contractual steps:</strong> for handling membership applications, trial training enquiries and interest in the youth team.',
+            '<strong>Art. 6(1)(b) GDPR — contract and pre-contractual steps:</strong> for handling membership applications, trial training enquiries and registrations for youth trial training.',
             '<strong>Art. 6(1)(f) GDPR — legitimate interests:</strong> for the technically secure operation of the website, defence against spam and automated attacks, and answering general enquiries.',
             '<strong>§ 25(2) no. 2 TDDDG:</strong> for strictly necessary storage, such as saving your cookie decision.'
           ]
@@ -261,15 +261,16 @@ export const privacyContent: PrivacyContent = {
             'previous experience and your message. The legal basis is Art. 6(1)(b) GDPR ' +
             '(pre-contractual steps).'
         },
-        { type: 'h3', text: 'Interest in the youth team' },
+        { type: 'h3', text: 'Registration for youth trial training' },
         {
           type: 'p',
           text:
-            'With this form, parents register their child\'s interest in the youth team, with no ' +
-            'commitment. We process the parent\'s name and email address, only the child\'s first ' +
-            'name and birth year, and — if provided — a phone number, the child\'s previous sports ' +
-            'and your message. We deliberately ask for nothing more. We use the details only to tell ' +
-            'you the training time and place and to answer your questions. The legal basis is ' +
+            'With this form, parents register their child for youth trial training (U13 and U16). ' +
+            'We process the parent\'s name, email address and phone number, only the child\'s first ' +
+            'name and birth year, your consent to the trial training and — if provided — the ' +
+            'child\'s previous sports and your message. We deliberately ask for nothing more. We use ' +
+            'the details only to organise the trial training, to reach you in an emergency during ' +
+            'training and to answer your questions. The legal basis is ' +
             'Art. 6(1)(b) GDPR (pre-contractual steps at your request).'
         },
         { type: 'h3', text: 'Membership application' },
@@ -308,9 +309,9 @@ export const privacyContent: PrivacyContent = {
           type: 'p',
           text:
             'We delete contact and trial training enquiries once they have been dealt with and no ' +
-            'follow-up questions are expected. We delete youth team interest registrations once the ' +
-            'child has become a member or is no longer interested, at the latest six months after ' +
-            'the youth team starts. Membership application data is kept for the duration ' +
+            'follow-up questions are expected. We delete registrations for youth trial training once ' +
+            'the child has become a member or is no longer interested, at the latest six months after ' +
+            'registration. Membership application data is kept for the duration ' +
             'of the membership. Statutory retention periods remain unaffected — in particular the ' +
             'six and ten year periods under § 257 HGB and § 147 AO; for that period processing is ' +
             'restricted rather than the data deleted.'

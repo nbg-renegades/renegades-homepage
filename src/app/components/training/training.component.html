@@ -13,6 +13,20 @@
       </div>
     </section>
 
+    <!-- Youth training: appears once date, slot and place are set in youth.config.ts -->
+    @if (youthAnnouncement(); as youth) {
+      <section class="mb-16">
+        <div class="bg-secondary-dark dark:bg-dark-surface rounded-xl border border-gray-100 dark:border-white/8 p-8">
+          <h2 class="text-3xl font-bold mb-4 tracking-tight text-primary dark:text-white">{{ 'training.youth.title' | translate }}</h2>
+          <p class="mb-2 text-primary/80 dark:text-white/80">{{ 'training.youth.description' | translate:youth }}</p>
+          @if (youthRegistrationRequired) {
+            <p class="mb-2 font-semibold text-primary dark:text-white">{{ 'training.youth.registration' | translate }}</p>
+          }
+          <a [routerLink]="'/jugend' | localePath" class="btn-base btn-primary btn-size-md mt-4">{{ 'training.youth.cta' | translate }}</a>
+        </div>
+      </section>
+    }
+
     <ng-template #offSeason>
       <!-- Off-Season Section -->
       <section class="mb-16">

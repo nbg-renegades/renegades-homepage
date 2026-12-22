@@ -5,7 +5,7 @@ export const meta = {
   'meta.team.title': 'Senioren – Teams & Kader | Nürnberg Renegades',
   'meta.team.description': 'Die Senioren der Nürnberg Renegades e.V.: unsere Teams ab 16 in der DFFL1, der höchsten deutschen Flag-Football-Spielklasse, und in der Bayernliga, mit dem aktuellen Kader.',
   'meta.youth.title': 'Flag Football Jugend in Nürnberg | Nürnberg Renegades',
-  'meta.youth.description': 'Neu ab Januar 2027: das Jugendteam der Nürnberg Renegades für Kinder und Jugendliche unter 16. Flag Football ohne Körperkontakt – jetzt unverbindlich Interesse melden.',
+  'meta.youth.description': 'Flag Football für Kinder und Jugendliche in Nürnberg: U13 und U16 der Nürnberg Renegades, ab 15. Januar 2027 freitags in der Halle. Jetzt zum kostenlosen Probetraining anmelden.',
 
   'meta.club.title': 'Verein & Mitgliedschaft | Nürnberg Renegades',
   'meta.club.description': 'Erfahre mehr über Nürnberg Renegades e.V., unsere Mitgliedschaft und Community. Keine Anmeldung nötig — komm einfach zu einem Probetraining vorbei.',

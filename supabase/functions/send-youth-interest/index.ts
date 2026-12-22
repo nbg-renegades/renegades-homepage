@@ -11,7 +11,7 @@ interface EmailData {
 }
 
 /**
- * Parents' interest in the youth team → an email to the club. Nothing is stored.
+ * A parent registers their child for youth trial training → an email to the club. Nothing is stored.
  *
  * It goes to the youth team's own address, not to NOTIFICATION_EMAILS like the other forms.
  */
@@ -59,7 +59,7 @@ serve(async (req) => {
         to: YOUTH_RECIPIENT,
         // A reply goes straight to the parent instead of back to the club's own address.
         reply_to: request.email.trim(),
-        subject: 'Neue Interessensmeldung Jugendteam',
+        subject: 'Neue Anmeldung zum Jugend-Probetraining',
         html: youthInterestEmailHtml(request),
       }),
     });

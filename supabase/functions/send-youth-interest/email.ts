@@ -1,14 +1,17 @@
 import { escapeHtml, escapeMultiline, type FormValue } from '../_shared/html.ts';
 
-/** As the youth interest form sends it. Optional fields arrive as null. */
+/** As the youth registration form sends it. Optional fields arrive as null. */
 export interface YouthInterestRequest {
   parentName: string;
   email: string;
-  phone: FormValue;
+  /** Required: the emergency contact. */
+  phone: string;
   childFirstName: string;
   childBirthYear: number;
   experience: FormValue;
   message: FormValue;
+  /** The parent agrees to the child taking part in trial training. */
+  trialConsent: boolean;
   privacyAccepted: boolean;
 }
 
@@ -39,6 +42,7 @@ export function validateYouthInterest(
   if (!isText(request.email, MAX_SHORT_TEXT) || !EMAIL_PATTERN.test(request.email.trim())) {
     return 'Invalid email';
   }
+  if (!isText(request.phone, MAX_SHORT_TEXT)) return 'Invalid phone';
   if (!isText(request.childFirstName, MAX_SHORT_TEXT)) return 'Invalid child first name';
 
   const year = Number(request.childBirthYear);
@@ -46,23 +50,23 @@ export function validateYouthInterest(
     return 'Invalid birth year';
   }
 
-  if (!isOptionalText(request.phone, MAX_SHORT_TEXT)) return 'Invalid phone';
   if (!isOptionalText(request.experience, MAX_LONG_TEXT)) return 'Invalid experience';
   if (!isOptionalText(request.message, MAX_LONG_TEXT)) return 'Invalid message';
+  if (request.trialConsent !== true) return 'Trial training consent missing';
   if (request.privacyAccepted !== true) return 'Privacy policy not accepted';
   return null;
 }
 
 export function youthInterestEmailHtml(request: YouthInterestRequest): string {
   return `
-    <h2>Neue Interessensmeldung Jugendteam</h2>
+    <h2>Neue Anmeldung zum Jugend-Probetraining</h2>
     <p><strong>Elternteil:</strong> ${escapeHtml(request.parentName)} (${escapeHtml(request.email)})</p>
-    <p><strong>Telefon:</strong> ${escapeHtml(request.phone)}</p>
+    <p><strong>Telefon (Notfallkontakt):</strong> ${escapeHtml(request.phone)}</p>
     <p><strong>Kind (Vorname):</strong> ${escapeHtml(request.childFirstName)}</p>
     <p><strong>Geburtsjahr:</strong> ${escapeHtml(request.childBirthYear)}</p>
     <p><strong>Sportliche Vorerfahrung:</strong> ${escapeHtml(request.experience)}</p>
     <p><strong>Nachricht:</strong></p>
     <p>${escapeMultiline(request.message)}</p>
-    <p><em>Datenschutzerklärung bestätigt. Eine Antwort auf diese E-Mail geht direkt an das Elternteil.</em></p>
+    <p><em>Einverständnis zum Probetraining und Datenschutzerklärung bestätigt. Eine Antwort auf diese E-Mail geht direkt an das Elternteil.</em></p>
   `;
 }

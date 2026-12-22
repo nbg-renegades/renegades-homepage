@@ -2,17 +2,20 @@ import { inject, Service } from '@angular/core';
 import { SupabaseService } from './supabase.service';
 
 /**
- * A parent's interest in the youth team. Only the child's first name and birth year are
- * asked for, and nothing is stored: the function turns this into an email to the club.
+ * A parent registers their child for youth trial training. Only the child's first name and
+ * birth year are asked for; the parent's phone is the emergency contact. Nothing is stored:
+ * the function turns this into an email to the club.
  */
 export interface YouthInterestRequest {
   parentName: string;
   email: string;
-  phone: string | null;
+  phone: string;
   childFirstName: string;
   childBirthYear: number;
   experience: string | null;
   message: string | null;
+  /** The parent agrees to the child taking part in trial training. */
+  trialConsent: boolean;
   privacyAccepted: boolean;
   recaptchaToken: string;
 }

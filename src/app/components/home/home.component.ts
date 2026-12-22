@@ -1,4 +1,4 @@
-import { Component, signal, OnInit, inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, signal, OnInit, inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { DOCUMENT, isPlatformServer } from '@angular/common';
 import { LocalePathPipe } from '../../pipes/locale-path.pipe';
 
@@ -6,6 +6,8 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { MetaService } from '../../services/meta.service';
 import { ADMISSION_FEE, MEMBERSHIP_FEES, MembershipType } from '../../services/membership.service';
+import { LanguageService } from '../../services/language.service';
+import { youthAnnouncement } from '../youth/youth.config';
 
 interface Feature {
   titleKey: string;
@@ -30,6 +32,10 @@ export class HomeComponent implements OnInit {
   private meta = inject(MetaService);
   private doc = inject(DOCUMENT);
   private isServer = isPlatformServer(inject(PLATFORM_ID));
+  private language = inject(LanguageService);
+
+  /** The youth team's first training, once date, slot and place are set in youth.config.ts. */
+  youthAnnouncement = computed(() => youthAnnouncement(this.language.currentLang() === 'en' ? 'en' : 'de'));
 
   aboutUsKey = signal('home.about.description');
   

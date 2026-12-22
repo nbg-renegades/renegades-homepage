@@ -47,5 +47,8 @@ export const home = {
   'home.news.season.cta': 'Ergebnisse & Tabellen ansehen',
   'home.news.event.title': 'Off-Season: Training, Spaß & Neues ausprobieren',
   'home.news.event.description': 'In der Off-Season steht der Spaß im Vordergrund – wir probieren neue Positionen und Übungen aus und bauen den Teamgeist für die nächste Saison auf. Trainiert wird aktuell dienstags (19:00–21:00 Uhr) und donnerstags (19:00–21:00 Uhr) in der Siedlerstr. 111 in Nürnberg.',
-  'home.news.event.cta': 'Trainingszeiten & Orte ansehen'
+  'home.news.event.cta': 'Trainingszeiten & Orte ansehen',
+  'home.news.youth.title': 'Neu: Jugend U13 und U16',
+  'home.news.youth.description': 'Ab {{ date }} trainiert unsere Jugend in zwei Altersgruppen. Training: {{ schedule }}, {{ place }}. Anmeldung zum kostenlosen Probetraining über die Jugendseite.',
+  'home.news.youth.cta': 'Zum Jugendteam',
 };

@@ -101,6 +101,15 @@
             {{ 'home.news.event.cta' | translate }}
           </a>
         </article>
+        @if (youthAnnouncement(); as youth) {
+          <article class="rounded-3xl border-2 border-accent bg-accent/10 p-7 dark:bg-accent/15 md:col-span-2">
+            <h3 class="display-heading text-xl font-bold tracking-tight text-[var(--ink-0)]">{{ 'home.news.youth.title' | translate }}</h3>
+            <p class="mt-4 leading-relaxed text-[var(--ink-muted)]">{{ 'home.news.youth.description' | translate:youth }}</p>
+            <a [routerLink]="'/jugend' | localePath" class="btn-base btn-primary btn-size-md mt-6">
+              {{ 'home.news.youth.cta' | translate }}
+            </a>
+          </article>
+        }
       </div>
     </div>
   </section>

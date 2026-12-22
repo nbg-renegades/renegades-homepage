@@ -4,7 +4,7 @@ const LINK = 'class="text-accent dark:text-[var(--brand-amber)] underline hover:
 
 export const privacyContent: PrivacyContent = {
   title: 'Datenschutzerklärung',
-  updated: 'Stand: 21. Dezember 2026',
+  updated: 'Stand: 22. Dezember 2026',
   tocHeading: 'Inhaltsübersicht',
   cookieSettingsIntro:
     'Hier können Sie Ihre Einwilligung jederzeit anpassen oder widerrufen. Die Änderung wirkt sofort und gilt für künftige Seitenaufrufe.',
@@ -74,7 +74,7 @@ export const privacyContent: PrivacyContent = {
             'Besucherinnen und Besucher dieser Website',
             'Personen, die uns über ein Formular kontaktieren',
             'Personen, die einen Mitgliedsantrag stellen',
-            'Kinder und Jugendliche, für die ein Elternteil Interesse am Jugendteam meldet'
+            'Kinder und Jugendliche, die ein Elternteil zum Jugend-Probetraining anmeldet'
           ]
         }
       ]
@@ -93,7 +93,7 @@ export const privacyContent: PrivacyContent = {
           type: 'ul',
           items: [
             '<strong>Art. 6 Abs. 1 lit. a DSGVO – Einwilligung:</strong> für Google Maps und für das Speichern Ihrer Sprach- und Design-Einstellungen. Ergänzend gilt § 25 Abs. 1 TDDDG für das Speichern und Auslesen von Informationen auf Ihrem Endgerät.',
-            '<strong>Art. 6 Abs. 1 lit. b DSGVO – Vertrag und vorvertragliche Maßnahmen:</strong> für die Bearbeitung von Mitgliedsanträgen, Anfragen zum Probetraining und Interessensmeldungen für das Jugendteam.',
+            '<strong>Art. 6 Abs. 1 lit. b DSGVO – Vertrag und vorvertragliche Maßnahmen:</strong> für die Bearbeitung von Mitgliedsanträgen, Anfragen zum Probetraining und Anmeldungen zum Jugend-Probetraining.',
             '<strong>Art. 6 Abs. 1 lit. f DSGVO – berechtigte Interessen:</strong> für den technisch sicheren Betrieb der Website, die Abwehr von Spam und automatisierten Angriffen sowie die Beantwortung allgemeiner Kontaktanfragen.',
             '<strong>§ 25 Abs. 2 Nr. 2 TDDDG:</strong> für technisch unbedingt erforderliche Speichervorgänge, etwa das Sichern Ihrer Cookie-Entscheidung.'
           ]
@@ -269,15 +269,16 @@ export const privacyContent: PrivacyContent = {
             'Alter, Vorerfahrung und Ihre Nachricht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO ' +
             '(vorvertragliche Maßnahme).'
         },
-        { type: 'h3', text: 'Interesse am Jugendteam' },
+        { type: 'h3', text: 'Anmeldung zum Jugend-Probetraining' },
         {
           type: 'p',
           text:
-            'Mit diesem Formular melden Eltern ihr Kind unverbindlich für das Jugendteam an. ' +
-            'Verarbeitet werden Name und E-Mail-Adresse des Elternteils, vom Kind nur Vorname und ' +
-            'Geburtsjahr sowie – falls angegeben – Telefonnummer, sportliche Vorerfahrung des Kindes ' +
-            'und Ihre Nachricht. Mehr fragen wir bewusst nicht ab. Wir verwenden die Angaben nur, ' +
-            'um Sie über Trainingstermin und -ort zu informieren und Ihre Fragen zu beantworten. ' +
+            'Mit diesem Formular melden Eltern ihr Kind zum Probetraining der Jugend (U13 und U16) an. ' +
+            'Verarbeitet werden Name, E-Mail-Adresse und Telefonnummer des Elternteils, vom Kind nur ' +
+            'Vorname und Geburtsjahr, Ihr Einverständnis zur Teilnahme am Probetraining sowie – falls ' +
+            'angegeben – die sportliche Vorerfahrung des Kindes und Ihre Nachricht. Mehr fragen wir ' +
+            'bewusst nicht ab. Wir verwenden die Angaben nur, um das Probetraining zu organisieren, ' +
+            'Sie im Notfall während des Trainings zu erreichen und Ihre Fragen zu beantworten. ' +
             'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahme auf Ihre Anfrage).'
         },
         { type: 'h3', text: 'Mitgliedsantrag' },
@@ -318,9 +319,9 @@ export const privacyContent: PrivacyContent = {
           text:
             'Anfragen über das Kontakt- und das Probetrainingsformular löschen wir, sobald sie ' +
             'abschließend bearbeitet sind und keine Rückfragen mehr zu erwarten sind. ' +
-            'Interessensmeldungen für das Jugendteam löschen wir, sobald das Kind Mitglied geworden ' +
-            'ist oder kein Interesse mehr besteht, spätestens sechs Monate nach dem Start des ' +
-            'Jugendteams. Daten aus ' +
+            'Anmeldungen zum Jugend-Probetraining löschen wir, sobald das Kind Mitglied geworden ' +
+            'ist oder kein Interesse mehr besteht, spätestens sechs Monate nach der Anmeldung. ' +
+            'Daten aus ' +
             'einem Mitgliedsantrag bewahren wir für die Dauer der Mitgliedschaft auf. Gesetzliche ' +
             'Aufbewahrungsfristen – insbesondere die handels- und steuerrechtlichen Fristen von ' +
             'sechs bzw. zehn Jahren nach § 257 HGB und § 147 AO – bleiben unberührt; für diese ' +

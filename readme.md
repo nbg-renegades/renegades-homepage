@@ -116,7 +116,8 @@ Browser request
 │   │   │   ├── sponsoring/
 │   │   │   ├── team/              # /senioren: the adult teams + names-only squad list
 │   │   │   ├── training/          # Training info + tryout form
-│   │   │   └── youth/             # /jugend: youth team + parent interest form
+│   │   │   └── youth/             # /jugend: youth team + parent interest form;
+│   │   │                          #   youth.config.ts holds the open facts (date, place, ...)
 │   │   ├── services/
 │   │   │   ├── contact.service.ts
 │   │   │   ├── cookie-consent.service.ts
@@ -131,7 +132,7 @@ Browser request
 │   │   │   ├── supabase.service.ts
 │   │   │   ├── team.service.ts       # Reads src/assets/data/team-members.json
 │   │   │   ├── tryout.service.ts
-│   │   │   └── youth.service.ts      # Youth interest form → send-youth-interest
+│   │   │   └── youth.service.ts      # Youth registration form → send-youth-interest
 │   │   ├── i18n/                  # Translation dictionaries (DE/EN)
 │   │   ├── pipes/
 │   │   ├── app.component.ts
@@ -158,7 +159,7 @@ Browser request
 │       ├── send-contact-email/           # Contact form → Resend
 │       ├── send-membership-application/  # Membership form → Resend
 │       ├── send-tryout-email/            # Tryout request → Resend
-│       ├── send-youth-interest/          # Youth team interest (parents) → Resend
+│       ├── send-youth-interest/          # Youth trial training registration (parents) → Resend
 │       └── sync-leaguesphere/            # Scheduled results sync (cron-only)
 ├── server.ts                      # SSR server entry
 ├── netlify.toml

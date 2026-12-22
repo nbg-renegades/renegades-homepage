@@ -27,5 +27,9 @@ export const training = {
   'training.tryout.form.submit': 'Submit Request',
   'training.tryout.form.submitting': 'Submitting...',
   'training.tryout.form.success_message': 'Your tryout request has been submitted successfully!',
-  'training.tryout.form.error_message': 'There was an error submitting your request. Please try again. If the problem persists, please contact us at info@nuernberg-renegades.de'
+  'training.tryout.form.error_message': 'There was an error submitting your request. Please try again. If the problem persists, please contact us at info@nuernberg-renegades.de',
+  'training.youth.title': 'Youth training (U13 and U16)',
+  'training.youth.description': 'From {{ date }}, our youth trains: {{ schedule }}, {{ place }}. From April, training moves outdoors; those times are on the youth page.',
+  'training.youth.registration': 'For youth training, please register first with the form on the youth page.',
+  'training.youth.cta': 'All youth times and info'
 };

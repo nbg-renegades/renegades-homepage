@@ -5,7 +5,7 @@ export const meta = {
   'meta.team.title': 'Adults – Teams & Squad | Nürnberg Renegades',
   'meta.team.description': 'The adult teams of Nürnberg Renegades e.V., for ages 16 and up: our 1st team in the DFFL1, Germany\'s top flag football division, and our 2nd team in the Bayernliga, with the current squad.',
   'meta.youth.title': 'Youth Flag Football in Nuremberg | Nürnberg Renegades',
-  'meta.youth.description': 'New from January 2027: the Nürnberg Renegades youth team for children and teenagers under 16. Non-contact flag football – register your interest now, with no commitment.',
+  'meta.youth.description': 'Flag football for children and teenagers in Nuremberg: Nürnberg Renegades U13 and U16, indoors on Fridays from 15 January 2027. Register for a free trial training now.',
 
   'meta.club.title': 'Club & Membership | Nürnberg Renegades',
   'meta.club.description': 'Learn about Nürnberg Renegades e.V., our membership and our community. No sign-up required — just drop in to a training session.',

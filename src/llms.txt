@@ -12,7 +12,7 @@ The site is published in two languages: German at the root (`/training`) and Eng
 - Founded: 6 September 2022
 - Sport: flag football — the non-contact variant of American football, where a flag is pulled from the ball carrier's belt instead of tackling
 - Teams: 1st team in the DFFL1 (highest German division); 2nd team in the Bayernliga (Bavarian regional league)
-- Youth team: for children and teenagers under 16, starts in January 2027; training time and place to be announced on the Jugend page
+- Youth: two age groups, U13 and U16, from 15 January 2027. Winter: Fridays indoors at Max-Morlock-Stadion (U13 18:00–19:30, U16 19:30–21:00). Probably from April: outdoors Mondays and Fridays at DJK Concordia, Hofer Straße 30 (U13 17:30–19:00, U16 19:00–20:30). Registration via the parent form; three free trial trainings
 - Registered address: Bartholomäusstr. 26c, 90489 Nürnberg, Germany
 - Contact: info@nuernberg-renegades.de
 - Membership fees per month: 18 EUR adult team (16 and over), 15 EUR youth team (under 16), 5 EUR supporting membership; plus a one-off admission fee of 20 EUR
@@ -29,7 +29,7 @@ The site is published in two languages: German at the root (`/training`) and Eng
 
 - [Home](https://www.nuernberg-renegades.de/): Club overview, both teams, and how to join.
 - [Senioren](https://www.nuernberg-renegades.de/senioren): The adult teams (16 and over) and the player squad. Formerly /team.
-- [Jugend](https://www.nuernberg-renegades.de/jugend): The youth team for children and teenagers under 16, starting January 2027, with an interest form for parents.
+- [Jugend](https://www.nuernberg-renegades.de/jugend): Youth flag football, U13 and U16, from January 2027, with training times and a registration form for parents.
 - [Club](https://www.nuernberg-renegades.de/club): Club history, leadership, membership, and how to apply.
 - [Training](https://www.nuernberg-renegades.de/training): Training times, locations, and drop-in tryouts — no sign-up needed, just show up.
 - [Results](https://www.nuernberg-renegades.de/ergebnisse): Current schedules, standings and results for both teams. Use this page rather than this file for anything season-specific.
